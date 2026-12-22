@@ -1,0 +1,19 @@
+{
+  "brand_id": "fixture_kb",
+  "brand_name_aliases": ["픽스처"],
+  "industry": "의료기기",
+  "products": [],
+  "certifications": [],
+  "awards": [],
+  "press": [],
+  "metrics": [],
+  "models": [{"name": "내부 모델 정보 — 프롬프트로 나가면 안 됨"}],
+  "same_as": [],
+  "group_companies": [],
+  "guard_rules": [
+    {"trigger": "테스트 기기", "rule": "식약처 허가 범위 외 효능 표현 금지", "severity": "block"}
+  ],
+  "contact_email": "internal@example.com",
+  "version": "fixture-1",
+  "_NOTES_for_user": "운영자 메모 — 프롬프트로 나가면 안 됨"
+}

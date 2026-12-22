@@ -1,0 +1,26 @@
+{
+  "panel_name": "retro-2026-08-prospect",
+  "description": "회고 패널 v0 — 2026-08-02(prospect_*) ↔ 2026-08-04(*_geo) 동일 브랜드 재측정 12쌍. 주의: 두 시점의 모델이 다름(claude-haiku-4-5 → claude-sonnet-4-5)이라 panel.py 유효성 게이트가 valid=false 로 판정한다. 대시보드 보정에는 쓰이지 않고, 모델 교체 감도 증거(cross_model_sensitivity)로만 활용. 유효 패널 활성화 절차는 PANEL_README.md 참고.",
+  "metrics": ["NEUTRAL_mention", "COMP_ONLY_exposure", "H2H_win", "BRAND_ONLY_positive"],
+  "windows": [
+    {
+      "window_id": "20260802__20260804",
+      "t0_date": "2026-08-02",
+      "t1_date": "2026-08-04",
+      "members": [
+        { "brand": "coway", "t0": { "slug": "prospect_coway" }, "t1": { "slug": "coway_geo" } },
+        { "brand": "gcoo", "t0": { "slug": "prospect_gcoo" }, "t1": { "slug": "gcoo_geo" } },
+        { "brand": "kmong", "t0": { "slug": "prospect_kmong" }, "t1": { "slug": "kmong_geo" } },
+        { "brand": "innoforest", "t0": { "slug": "prospect_innoforest" }, "t1": { "slug": "innoforest_geo" } },
+        { "brand": "meditherapy", "t0": { "slug": "prospect_meditherapy" }, "t1": { "slug": "meditherapy_geo" } },
+        { "brand": "revu", "t0": { "slug": "prospect_revu" }, "t1": { "slug": "revu_geo" } },
+        { "brand": "saramin", "t0": { "slug": "prospect_saramin" }, "t1": { "slug": "saramin_geo" } },
+        { "brand": "scatterlab", "t0": { "slug": "prospect_scatterlab" }, "t1": { "slug": "scatterlab_geo" } },
+        { "brand": "thevc", "t0": { "slug": "prospect_thevc" }, "t1": { "slug": "thevc_geo" } },
+        { "brand": "vcat", "t0": { "slug": "prospect_vcat" }, "t1": { "slug": "vcat_geo" } },
+        { "brand": "vt_cosmetics", "t0": { "slug": "prospect_vt_cosmetics" }, "t1": { "slug": "vt-cosmetics_geo" } },
+        { "brand": "whatap", "t0": { "slug": "prospect_whatap" }, "t1": { "slug": "whatap_geo" } }
+      ]
+    }
+  ]
+}

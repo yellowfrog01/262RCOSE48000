@@ -1,0 +1,74 @@
+{
+  "brand_slug": "c_tt12ab34",
+  "run_id": "20261101-101500",
+  "status": "skipped",
+  "attempts": 0,
+  "last_attempt_at": "2026-11-16T05:10:00.000000+00:00",
+  "checked_at": null,
+  "error": "no_reference",
+  "answers_total": 0,
+  "answers_checked": 0,
+  "cost_usd": 0.0,
+  "model": "claude-haiku-5-5",
+  "extractor_version": "1",
+  "reference_hash": "0b973659ba33178c57f7548cd41e20f61fcbc33e2357ef65d04e0cf41eec08f5",
+  "reference_snapshot": {
+    "version": 1,
+    "names": [
+      "튼튼피부과의원"
+    ],
+    "branch": null,
+    "fields": {
+      "phone": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "address": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "hours": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "closed_days": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "staff": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "services": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "price": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "status": {
+        "state": "ok",
+        "source": "onboarding",
+        "raw": [],
+        "value": "open"
+      }
+    }
+  },
+  "claims": [],
+  "findings": []
+}

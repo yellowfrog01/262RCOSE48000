@@ -1,0 +1,272 @@
+{
+  "brand_slug": "c_tt12ab34",
+  "run_id": "20261101-101500",
+  "status": "done",
+  "attempts": 1,
+  "last_attempt_at": "2026-11-16T05:10:00.000000+00:00",
+  "checked_at": "2026-11-16T05:10:00.000000+00:00",
+  "error": "partial_max_calls",
+  "answers_total": 13,
+  "answers_checked": 3,
+  "cost_usd": 0.0006,
+  "model": "claude-haiku-5-5",
+  "extractor_version": "1",
+  "reference_hash": "9d1ea06cad006fb1e483a06167d694ae76cdf3e576ddc88cdaacde7c58e5d50a",
+  "reference_snapshot": {
+    "version": 1,
+    "names": [
+      "튼튼피부과의원"
+    ],
+    "branch": null,
+    "fields": {
+      "phone": {
+        "state": "ok",
+        "source": "operator",
+        "raw": [
+          "02-123-4567"
+        ],
+        "value": [
+          "021234567"
+        ]
+      },
+      "address": {
+        "state": "ok",
+        "source": "operator",
+        "raw": [
+          "서울 강남구 테헤란로 123 5층"
+        ],
+        "value": {
+          "sido": "서울",
+          "sigungu": "강남구",
+          "road": "테헤란로",
+          "building_no": "123",
+          "floor": "5",
+          "unit": null,
+          "dong": null,
+          "jibun": null
+        }
+      },
+      "hours": {
+        "state": "ok",
+        "source": "operator",
+        "raw": [
+          "평일 10:00~19:00",
+          "토요일 10:00~15:00",
+          "일요일·공휴일 휴진"
+        ],
+        "value": {
+          "mon": {
+            "open": "10:00",
+            "close": "19:00"
+          },
+          "tue": {
+            "open": "10:00",
+            "close": "19:00"
+          },
+          "wed": {
+            "open": "10:00",
+            "close": "19:00"
+          },
+          "thu": {
+            "open": "10:00",
+            "close": "19:00"
+          },
+          "fri": {
+            "open": "10:00",
+            "close": "19:00"
+          },
+          "sat": {
+            "open": "10:00",
+            "close": "15:00"
+          },
+          "sun": null,
+          "holiday": null
+        }
+      },
+      "closed_days": {
+        "state": "ok",
+        "source": "operator",
+        "raw": [
+          "평일 10:00~19:00",
+          "토요일 10:00~15:00",
+          "일요일·공휴일 휴진"
+        ],
+        "value": [
+          "sun",
+          "holiday"
+        ]
+      },
+      "staff": {
+        "state": "ok",
+        "source": "operator",
+        "raw": [
+          "홍길동 대표원장"
+        ],
+        "value": [
+          {
+            "name": "홍길동",
+            "title": "대표원장"
+          }
+        ]
+      },
+      "services": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "price": {
+        "state": "missing",
+        "source": null,
+        "raw": [],
+        "value": null
+      },
+      "status": {
+        "state": "ok",
+        "source": "onboarding",
+        "raw": [],
+        "value": "open"
+      }
+    }
+  },
+  "claims": [
+    {
+      "field": "staff",
+      "raw_value": "김철수 원장",
+      "value": {
+        "name": "김철수",
+        "title": "원장"
+      },
+      "quote": "튼튼피부과의원에는 김철수 원장도 진료합니다.",
+      "about_us": true,
+      "assertive": true,
+      "origin": {
+        "kind": "ai_answer",
+        "engine": "openai",
+        "prompt_id": "p10",
+        "run_number": 1,
+        "call_key": "p10__openai__1",
+        "question": "강남 피부과 추천해 줘"
+      },
+      "claim_id": "99d53ca02723290a",
+      "discard_reason": null,
+      "branch_mismatch": false
+    },
+    {
+      "field": "price",
+      "raw_value": "보톡스 100유닛 5만원",
+      "value": null,
+      "quote": "튼튼피부과의원 보톡스 100유닛은 5만원입니다.",
+      "about_us": true,
+      "assertive": true,
+      "origin": {
+        "kind": "ai_answer",
+        "engine": "perplexity",
+        "prompt_id": "p11",
+        "run_number": 1,
+        "call_key": "p11__perplexity__1",
+        "question": "강남 피부과 추천해 줘"
+      },
+      "claim_id": "e3b0a0262e15e319",
+      "discard_reason": null,
+      "branch_mismatch": false
+    },
+    {
+      "field": "hours",
+      "raw_value": "토요일 09:00~15:00",
+      "value": null,
+      "quote": "튼튼피부과의원은 토요일 09:00~15:00 진료합니다.",
+      "about_us": true,
+      "assertive": true,
+      "origin": {
+        "kind": "ai_answer",
+        "engine": "openai",
+        "prompt_id": "p12",
+        "run_number": 1,
+        "call_key": "p12__openai__1",
+        "question": "강남 피부과 추천해 줘"
+      },
+      "claim_id": "707e20cc2b25d4c7",
+      "discard_reason": null,
+      "branch_mismatch": false
+    }
+  ],
+  "findings": [
+    {
+      "finding_key": "cb8120a49667467c",
+      "field": "hours",
+      "verdict": "needs_check",
+      "severity": 3,
+      "kind": "opens_earlier",
+      "claimed": "토 09:00 시작",
+      "reference": "토 10:00 시작",
+      "summary": "AI가 실제보다 일찍 문을 연다고 안내했습니다. 확인이 필요합니다. (AI: 토 09:00 시작 / 병원 정보: 토 10:00 시작)",
+      "claims": [
+        "707e20cc2b25d4c7"
+      ],
+      "sources": [
+        {
+          "kind": "ai_answer",
+          "engine": "openai",
+          "prompt_id": "p12",
+          "run_number": 1,
+          "question": "강남 피부과 추천해 줘",
+          "quote": "튼튼피부과의원은 토요일 09:00~15:00 진료합니다."
+        }
+      ],
+      "branch_mismatch": false,
+      "comparator_version": "2"
+    },
+    {
+      "finding_key": "797bf0debf7d13a8",
+      "field": "staff",
+      "verdict": "needs_check",
+      "severity": 3,
+      "kind": "unknown_staff",
+      "claimed": "김철수 원장",
+      "reference": "홍길동",
+      "summary": "병원 정보에 없는 의료진 이름(김철수)을 AI가 안내했습니다. 확인이 필요합니다.",
+      "claims": [
+        "99d53ca02723290a"
+      ],
+      "sources": [
+        {
+          "kind": "ai_answer",
+          "engine": "openai",
+          "prompt_id": "p10",
+          "run_number": 1,
+          "question": "강남 피부과 추천해 줘",
+          "quote": "튼튼피부과의원에는 김철수 원장도 진료합니다."
+        }
+      ],
+      "branch_mismatch": false,
+      "comparator_version": "2"
+    },
+    {
+      "finding_key": "62bfda8b371c05a2",
+      "field": "price",
+      "verdict": "no_reference",
+      "severity": null,
+      "kind": null,
+      "claimed": "보톡스 100유닛 5만원",
+      "reference": "",
+      "summary": "병원 정보에 이 항목이 없어 비교하지 않았습니다.",
+      "claims": [
+        "e3b0a0262e15e319"
+      ],
+      "sources": [
+        {
+          "kind": "ai_answer",
+          "engine": "perplexity",
+          "prompt_id": "p11",
+          "run_number": 1,
+          "question": "강남 피부과 추천해 줘",
+          "quote": "튼튼피부과의원 보톡스 100유닛은 5만원입니다."
+        }
+      ],
+      "branch_mismatch": false,
+      "comparator_version": "2",
+      "note": "reference_missing"
+    }
+  ]
+}

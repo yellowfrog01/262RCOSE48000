@@ -1,0 +1,18 @@
+{
+  "_comment": "엔진·언어 정본. Python 은 common/registry.py, 대시보드는 dashboard/lib/engines.ts 가 이 값을 쓴다(대시보드 쪽은 Vercel 이 dashboard/ 만 빌드하므로 상수를 복제하고 tests/engines-registry.test.ts 가 이 파일과 일치를 강제한다). 엔진·언어를 추가하면 여기와 engines.ts 를 함께 고친다.",
+  "engines": [
+    {"id": "openai", "label": "ChatGPT", "collection": "api", "api_key_env": "OPENAI_API_KEY", "sdk_module": "openai"},
+    {"id": "anthropic", "label": "Claude", "collection": "api", "api_key_env": "ANTHROPIC_API_KEY", "sdk_module": "anthropic"},
+    {"id": "gemini", "label": "Gemini", "collection": "api", "api_key_env": "GEMINI_API_KEY", "sdk_module": "google.genai"},
+    {"id": "perplexity", "label": "Perplexity", "collection": "api", "api_key_env": "PERPLEXITY_API_KEY", "sdk_module": "openai"},
+    {"id": "searchapi", "label": "Google AI Overview", "collection": "api", "api_key_env": "SEARCHAPI_API_KEY", "sdk_module": "requests"},
+    {"id": "rufus", "label": "Rufus (Amazon)", "collection": "browser"}
+  ],
+  "langs": [
+    {"code": "ko", "tag": "KO", "label": "한국어", "country": "KR"},
+    {"code": "en", "tag": "EN", "label": "영어", "country": "US"},
+    {"code": "ja", "tag": "JA", "label": "일본어", "country": "JP"},
+    {"code": "zh", "tag": "ZH", "label": "중국어", "country": "CN"},
+    {"code": "es", "tag": "ES", "label": "스페인어", "country": "US"}
+  ]
+}

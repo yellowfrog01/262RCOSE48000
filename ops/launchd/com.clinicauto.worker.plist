@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  상시 일꾼 — ops.worker. 대기열 5초, heartbeat·tick 60초. 죽으면 launchd 가 다시 띄운다.
+
+  설치:   ./ops/launchd/install.sh   (__REPO_ROOT__/__HOME__ 를 이 맥 경로로 채워 설치·재로드)
+  설정:   ops/.env (ops/.env.example 참고. launchd 는 셸 환경을 물려받지 않는다)
+  해제:   launchctl unload -w ~/Library/LaunchAgents/com.clinicauto.worker.plist
+  로그:   ops/logs/worker.out.log, ops/logs/worker.err.log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.clinicauto.worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO_ROOT__/ops/run_worker.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO_ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>LANG</key>
+    <string>ko_KR.UTF-8</string>
+  </dict>
+  <key>KeepAlive</key>
+  <true/>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>ExitTimeOut</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>__REPO_ROOT__/ops/logs/worker.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__REPO_ROOT__/ops/logs/worker.err.log</string>
+</dict>
+</plist>

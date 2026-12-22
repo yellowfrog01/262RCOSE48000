@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  실검색량 스냅샷 — 매월 1일 03:00.
+  docs/PERIODIC_OPERATIONS_PLAN.md 의 Cycle C(월간 데이터 수집)와 같은 슬롯이다.
+  추세는 스냅샷 차분으로 만들기 때문에 이 간격이 곧 추세의 해상도가 된다.
+
+  설치:   launchctl load -w ~/Library/LaunchAgents/com.clinicauto.demand-snapshot.plist
+  해제:   launchctl unload -w ~/Library/LaunchAgents/com.clinicauto.demand-snapshot.plist
+  즉시실행: launchctl start com.clinicauto.demand-snapshot
+
+  RunAtLoad 는 일부러 끈다 — 로드할 때마다 스냅샷이 찍히면 이력에 의도치 않은
+  점이 생겨 추세 간격이 흐트러진다.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.clinicauto.demand-snapshot</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO_ROOT__/pipeline/tools/refresh_demand_snapshots.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/FirstAnswer/demand-snapshot.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/FirstAnswer/demand-snapshot.err.log</string>
+</dict>
+</plist>

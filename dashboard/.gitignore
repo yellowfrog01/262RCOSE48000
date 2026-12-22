@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+dist/
+.DS_Store
+*.log
+.env*.local
+next-env.d.ts
+.vscode/
+.gstack/
+.vercel
+supabase/.temp/
+
+# `npm run brands:bundle` 가 빌드 시 ../brands/ 를 rsync 하는 산출물
+# (앵커 없으면 dashboard/components/brands/ 까지 무시되므로 루트 고정)
+/brands/
+
+# 로컬 콘텐츠 생성 테스트용 스크래치 산출물
+/_preview_*

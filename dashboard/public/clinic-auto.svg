@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="36" viewBox="0 0 164 36">
+  <title>클리닉 오토</title>
+  <rect x="1" y="2" width="32" height="32" rx="10" fill="#008b78"/>
+  <path fill="#fff" d="M14 8h6v7h7v6h-7v7h-6v-7H7v-6h7z"/>
+  <text x="40" y="26" font-family="Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-size="23" letter-spacing="-1" font-weight="800" fill="#15342f">클리닉 오토</text>
+</svg>

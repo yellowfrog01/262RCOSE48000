@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  아침 요약 — 매일 08:30 에 사람이 할 일·막힘·최근 오류를 알림/메일로.
+  설치:  cp ops/launchd/com.clinicauto.ops-digest.plist ~/Library/LaunchAgents/
+         launchctl load -w ~/Library/LaunchAgents/com.clinicauto.ops-digest.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.clinicauto.ops-digest</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO_ROOT__/ops/run_tick.sh</string>
+    <string>--digest</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO_ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>LANG</key>
+    <string>ko_KR.UTF-8</string>
+    <key>OPS_DIGEST_TO</key>
+    <string></string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__REPO_ROOT__/ops/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__REPO_ROOT__/ops/logs/launchd.err.log</string>
+</dict>
+</plist>

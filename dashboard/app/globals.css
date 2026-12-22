@@ -1,0 +1,150 @@
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --sidebar: #efeff1;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --text: #09090b;
+  --text-muted: #71717a;
+  --text-faint: #a1a1aa;
+  --accent: #14b8a6;
+  --accent-soft: #ccfbf1;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--border);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 체인시프트식 카드 표면 (라이트) — rounded-2xl + hairline border */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.card-2 {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+/* 스크롤바 (라이트) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media print {
+  /* 페이지 설정 — Chrome/Safari에서 PDF 저장 시 반영 */
+  @page {
+    margin: 14mm 12mm 14mm 12mm;
+    size: A4;
+  }
+
+  /* 헤더(스크린용 배너)는 인쇄 시 숨김 — PrintMeta가 대체 */
+  header { display: none !important; }
+  .no-print { display: none !important; }
+
+  /* 배경·색상 유지 (기본 Chrome은 배경을 벗기므로 강제) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* 다크모드 무효화 — PDF는 항상 라이트 */
+  :root {
+    --bg: #ffffff !important;
+    --bg-elev: #ffffff !important;
+    --border: #d4d4d8 !important;
+    --border-strong: #a1a1aa !important;
+    --text: #09090b !important;
+    --text-muted: #52525b !important;
+    --text-faint: #71717a !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+
+  main { padding: 0 !important; max-width: none !important; }
+
+  /* 섹션 단위로 페이지 끊기지 않게 */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+  section h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  /* 카드·테이블 행도 잘림 방지 */
+  .rounded-xl, tr, li, blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 큰 숫자는 약간 줄여 공간 효율 */
+  .text-stat, .text-stat-lg { font-size: 1.875rem !important; line-height: 1.1 !important; }
+
+  /* 표 축약 */
+  table { font-size: 11px !important; }
+  th, td { padding: 6px 8px !important; }
+
+  /* 링크는 밑줄 없애고 원문 색 */
+  a { color: inherit !important; text-decoration: none !important; }
+
+  /* 프롬프트 테이블은 길면 여러 페이지 — 헤더 반복 */
+  thead { display: table-header-group; }
+
+  /* 스티키 좌측 네비·드로어·모달 전부 숨김 */
+  aside, [class*="sticky"], .backdrop-blur-sm { display: none !important; }
+}
+
+/* 글로벌 토스 스타일: rounded 카드류의 테두리 제거 및 배경색 흰색 보장 */
+.rounded-xl.border,
+.rounded-2xl.border,
+.rounded-3xl.border,
+.rounded-card.border {
+  border-color: transparent !important;
+  border-width: 0px !important;
+  background-color: #ffffff !important;
+}
+
+/* 어두운 모드 대응 */
+.dark .rounded-xl.border,
+.dark .rounded-2xl.border,
+.dark .rounded-3xl.border,
+.dark .rounded-card.border {
+  background-color: #27272a !important; /* zinc-800 */
+}
+

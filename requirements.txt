@@ -1,0 +1,9 @@
+# Canonical audit pipeline runtime. Pin the API clients whose response shapes are
+# consumed directly by pipeline/02-04; update them together with adapter tests.
+anthropic==0.96.0
+openai==2.31.0
+pydantic==2.12.5
+google-genai==2.10.0
+requests==2.32.5
+lxml==6.1.1
+trafilatura==2.1.0

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  고객사 운영 일꾼 — 매시 10분에 ops.tick 1회.
+  (대시보드 감사 버튼과는 .audit_job.json / brand lock 으로 충돌을 막는다)
+
+  설치:   ./ops/launchd/install.sh   (__REPO_ROOT__/__HOME__ 를 이 맥 경로로 채워 설치·재로드)
+  즉시:   launchctl start com.clinicauto.ops-tick
+  해제:   launchctl unload -w ~/Library/LaunchAgents/com.clinicauto.ops-tick.plist
+  로그:   ops/logs/tick_<날짜>.log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.clinicauto.ops-tick</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO_ROOT__/ops/run_tick.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__REPO_ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>LANG</key>
+    <string>ko_KR.UTF-8</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Minute</key>
+    <integer>10</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__REPO_ROOT__/ops/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__REPO_ROOT__/ops/logs/launchd.err.log</string>
+</dict>
+</plist>

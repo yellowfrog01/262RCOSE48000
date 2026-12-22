@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  매시 20분 Audit 오케스트레이터를 실행하는 launchd 에이전트.
+  intake 워커(매시 0분)가 메일을 긁고 Intake Agent 가 intake JSON 을 만들면,
+  이 잡이 그 브랜드의 Tech/Blog 수집 + 판정(.md)까지 무인으로 완료한다.
+  (intake 0분 → audit 20분 으로 간격을 둬, intake 처리가 끝난 뒤 돌게 한다)
+
+  설치:
+    1) 아래 경로/환경변수가 맞는지 확인 (특히 PATH, ANTHROPIC_API_KEY).
+       headless claude 판정은 인증이 필요하다. launchd 는 keychain 접근이
+       제한적이라, API 키 사용 시 ANTHROPIC_API_KEY 를 여기 넣는다.
+    2) 복사:   cp audit_pipeline/launchd/com.clinicauto.audit.plist ~/Library/LaunchAgents/
+    3) 로드:   launchctl load ~/Library/LaunchAgents/com.clinicauto.audit.plist
+    4) 즉시 1회 테스트:  launchctl start com.clinicauto.audit
+  해제:
+       launchctl unload ~/Library/LaunchAgents/com.clinicauto.audit.plist
+  상태/로그:
+       launchctl list | grep clinicauto
+       tail -f audit_pipeline/logs/audit_$(date +%Y-%m-%d).log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.clinicauto.audit</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__REPO_ROOT__/audit_pipeline/run_pipeline.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO_ROOT__</string>
+
+    <!-- launchd 는 셸 환경을 상속하지 않는다. PATH/인증을 명시. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__HOME__/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+        <!-- API 키로 headless claude 를 쓸 경우 주석 해제 후 키 입력 -->
+        <!-- <key>ANTHROPIC_API_KEY</key>
+        <string>sk-ant-...</string> -->
+    </dict>
+
+    <!-- 매시 20분에 실행 -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Minute</key>
+        <integer>20</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>__REPO_ROOT__/audit_pipeline/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_ROOT__/audit_pipeline/logs/launchd.err.log</string>
+</dict>
+</plist>

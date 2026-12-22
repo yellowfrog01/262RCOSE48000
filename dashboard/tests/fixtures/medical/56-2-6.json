@@ -1,0 +1,32 @@
+{
+  "clause": "56-2-6",
+  "violations": [
+    {
+      "text": "수술 장면을 영상으로 공개합니다.",
+      "by": "rule"
+    },
+    {
+      "text": "환부 사진을 확인하세요.",
+      "by": "rule"
+    },
+    {
+      "text": "절개 부위 클로즈업 이미지입니다.",
+      "by": "rule"
+    },
+    {
+      "text": "A photo of a surgical scene with an open wound",
+      "by": "rule"
+    },
+    {
+      "text": "메스로 피부를 가르는 순간을 그대로 담았습니다.",
+      "by": "llm"
+    }
+  ],
+  "passes": [
+    "수술 과정은 다음과 같습니다.",
+    "수술 후에는 상처를 깨끗하게 관리하세요.",
+    "A calm photo of a clean clinic reception",
+    "뇌출혈은 영상 검사로 확인합니다.",
+    "메스꺼움이 있으면 영상 검사를 합니다."
+  ]
+}

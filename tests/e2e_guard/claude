@@ -1,0 +1,4 @@
+#!/bin/sh
+# 전체 시험 중 PATH 맨 앞에 놓인다. 불리면 위반이다.
+[ -n "$CLINIC_E2E_VIOLATIONS" ] && echo "shim:claude $*" >> "$CLINIC_E2E_VIOLATIONS"
+exit 97
